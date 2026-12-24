@@ -24,6 +24,7 @@
 ## Guides
 
 - [Pet a cat online (EN)](https://erengn-ops.github.io/mirr-site/en/pet-a-cat-online/): a free page where you stroke Miel, the demo cat, in the browser; no app or sign-up needed
+- [Printable cat vaccine record (EN)](https://erengn-ops.github.io/mirr-site/en/cat-vaccine-record/): a free one-page fillable PDF (US Letter and A4) for vaccines, parasite treatments and weight; no sign-up
 - [Cat translator (EN)](https://erengn-ops.github.io/mirr-site/en/cat-translator/)
 - [猫語翻訳 (JA)](https://erengn-ops.github.io/mirr-site/ja/neko-honyaku/)
 - [猫の健康手帳 (JA)](https://erengn-ops.github.io/mirr-site/ja/neko-techo/)

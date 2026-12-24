@@ -18,6 +18,10 @@
 
 A free page, no app and no sign-up: Miel, the demo cat of Catbeam, sits in her room in the browser. Stroke her and she purrs, call her and she looks up, give her a treat, or say good night and she sleeps until you wake her. It works on phones, tablets and computers. Miel's clips are made with AI. Petting your own cat like this needs the Catbeam app for iPhone, which makes a living version of your cat from one to four photos (a one-time purchase).
 
+### Printable cat vaccine record (en) — https://erengn-ops.github.io/mirr-site/en/cat-vaccine-record/
+
+A free one-page PDF, fillable on screen or printed blank, in US Letter and A4: the cat's details, vaccines with product, lot number and next due date, flea, tick and worm treatments, weight, and notes. A personal record, not an official document. No sign-up. The page also shows a common US vaccine plan for kittens and adult cats, with its sources (2020 AAHA/AAFP guidelines, Cornell Feline Health Center); a vet sets the real dates. The Catbeam app keeps the same card on iPhone and reminds you before the next dose, free.
+
 ### Cat translator (en) — https://erengn-ops.github.io/mirr-site/en/cat-translator/
 
 Catbeam's cat translator is for fun . It checks that it really hears a cat, then turns the pitch, length and loudness of the meow into one of seven playful moods. It does not measure what your cat actually means, and no app can turn a meow into words.
