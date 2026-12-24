@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet a Cat Online: Free, Right in Your Browser | Catbeam</title>
+<meta name="description" content="Stroke Miel, a calico who purrs, rolls over, eats a treat and curls up to sleep. Free, no ads, no sign-up. Works on your phone and your computer.">
+<link rel="canonical" href="https://erengn-ops.github.io/mirr-site/en/pet-a-cat-online/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#181b3b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pet a cat online">
+<meta property="og:description" content="Miel purrs when you stroke her. Free, in your browser.">
+<meta property="og:url" content="https://erengn-ops.github.io/mirr-site/en/pet-a-cat-online/">
+<meta property="og:image" content="https://erengn-ops.github.io/mirr-site/assets/pet/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mirr-site/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/mirr-site/favicon-32.png">
+<link rel="apple-touch-icon" href="/mirr-site/apple-touch-icon.png">
+<link rel="preload" as="image" href="/mirr-site/assets/pet/poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="/mirr-site/assets/pet/pet.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pet a cat online","url":"https://erengn-ops.github.io/mirr-site/en/pet-a-cat-online/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://erengn-ops.github.io/mirr-site/assets/pet/og.jpg","publisher":{"@type":"Organization","name":"Catbeam","url":"https://erengn-ops.github.io/mirr-site/en/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it free to pet a cat online here?","acceptedAnswer":{"@type":"Answer","text":"Yes. Petting Miel is free, with no ads and no sign-up."}},{"@type":"Question","name":"Do I have to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in the browser on a phone, a tablet or a computer."}},{"@type":"Question","name":"Is Miel a real cat?","acceptedAnswer":{"@type":"Answer","text":"Miel is the house cat of the Catbeam app. Her clips are made with AI."}},{"@type":"Question","name":"Can I pet my own cat like this?","acceptedAnswer":{"@type":"Answer","text":"With the Catbeam app for iPhone, yes: it makes a living version of your cat from 1 to 4 photos. That is a one-time purchase, it is made with AI, and results vary with the photos."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Catbeam","item":"https://erengn-ops.github.io/mirr-site/en/"},{"@type":"ListItem","position":2,"name":"Pet a cat online","item":"https://erengn-ops.github.io/mirr-site/en/pet-a-cat-online/"}]}</script>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Miel's room">
+    <div class="room" id="room">
+      <img class="still" src="/mirr-site/assets/pet/poster.webp" width="720" height="1280" alt="Miel, a calico cat, sitting on a green mat in front of an arched window at sunset">
+      <video id="va" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <video id="vb" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <div class="dark" aria-hidden="true"></div>
+      <button class="cat" id="cat" type="button" aria-label="Pet Miel"></button>
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+      <p class="hint" id="hint">Stroke Miel</p>
+    </div>
+    <header>
+      <a class="brand" href="/mirr-site/en/"><img src="/mirr-site/assets/img/icon.png" width="28" height="28" alt="">Catbeam</a>
+      <span class="keys">
+        <button id="sound" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button id="share" type="button" aria-label="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </span>
+    </header>
+    <div class="dock">
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="acts" role="group" aria-label="With Miel">
+        <button type="button" data-act="pet"><i class="pink"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z" fill="currentColor"/></svg></i>Pet</button>
+        <button type="button" data-act="call"><i class="mint"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>Call</button>
+        <button type="button" data-act="treat"><i class="gold"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2.5 12c2.8-4.2 6-6 9.3-6 3.1 0 5.6 1.9 7 4.3L22 7.5v9l-3.2-2.8c-1.4 2.4-3.9 4.3-7 4.3-3.3 0-6.5-1.8-9.3-6z" fill="currentColor"/><circle cx="8" cy="11" r="1.1" fill="#181b3b"/></svg></i>Treat</button>
+        <button type="button" data-act="night"><i class="lav"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></i><span id="nightWord">Good night</span></button>
+      </div>
+    </div>
+    <div class="side left">
+      <p class="big">Pet a cat online</p>
+      <p>Stroke Miel and she purrs. Keep going and she rolls over.</p>
+    </div>
+    <div class="side right">
+      <p class="over">CATBEAM FOR IPHONE</p>
+      <p class="big">Your own cat in this room</p>
+      <p>Made from your photos. Point your iPhone here.</p>
+      <a class="qr" href="https://apps.apple.com/app/apple-store/id6819641536?pt=128439797&amp;ct=pet-online-qr&amp;mt=8" aria-label="Catbeam on the App Store"><img src="/mirr-site/assets/pet/qr.svg" width="132" height="132" alt="QR code: Catbeam on the App Store"></a>
+    </div>
+    <aside class="ask" id="ask" hidden>
+      <button class="x" id="askClose" type="button" aria-label="Close">&times;</button>
+      <p class="big">What if this were your cat?</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6819641536?pt=128439797&amp;ct=pet-online-card&amp;mt=8">See the iPhone app</a>
+    </aside>
+  </section>
+
+  <section class="own">
+    <p class="over">CATBEAM FOR IPHONE</p>
+    <h2>Now picture your own cat in this room</h2>
+    <p>Pick one to four photos. Catbeam makes a living version of your cat that you can pet, call and put to bed, on your phone.</p>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6819641536?pt=128439797&amp;ct=pet-online&amp;mt=8">Get Catbeam on the App Store</a>
+    <p class="small">Free to download, no ads, no account. Bringing your own cat to life is a one-time purchase, made with AI; results vary with the photos.</p>
+  </section>
+
+  <article class="text">
+    <h1>Pet a cat online</h1>
+    <p>Miel is a calico who lives in your browser. Stroke her and she leans into your hand and purrs. Keep going and she rolls over.</p>
+    <h2>What Miel does</h2>
+    <ul>
+      <li><strong>Pet:</strong> tap or stroke her. Turn the sound on for the purr.</li>
+      <li><strong>Call:</strong> she looks up, and sometimes she answers.</li>
+      <li><strong>Treat:</strong> she walks to her bowl, eats and comes back to her mat.</li>
+      <li><strong>Good night:</strong> she yawns, curls up and sleeps until you wake her.</li>
+    </ul>
+    <h2>Questions</h2>
+    <h3>Is it free?</h3>
+    <p>Yes. Petting Miel is free, with no ads and no sign-up.</p>
+    <h3>Do I have to install anything?</h3>
+    <p>No. It runs in the browser on a phone, a tablet or a computer.</p>
+    <h3>Is Miel a real cat?</h3>
+    <p>Miel is the house cat of the Catbeam app. Her clips are made with AI.</p>
+    <h3>Can I pet my own cat like this?</h3>
+    <p>With the Catbeam app for iPhone, yes: it makes a living version of your cat from one to four photos. The free app also has a <a href="/mirr-site/en/cat-translator/">cat translator</a> for fun, a health journal with vaccine dates, a pet passport and five cat games.</p>
+  </article>
+</main>
+<footer><a href="/mirr-site/en/">Catbeam</a><a href="/mirr-site/en/privacy/">Privacy</a><a href="/mirr-site/en/terms/">Terms</a><a href="/mirr-site/en/support/">Support</a></footer>
+<script src="/mirr-site/assets/pet/pet.js?v=4" defer></script>
+</body>
+</html>
