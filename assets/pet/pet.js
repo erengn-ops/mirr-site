@@ -11,15 +11,17 @@
   var query = new URLSearchParams(location.search);
 
   // ---- clips
-  var clips = {};
+  var clips = {}, here = {};   // here: the clips that have arrived
   function clip(name) {
     if (!clips[name]) {
       clips[name] = fetch(BASE + 'v/' + name + '.mp4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-        .then(function (b) { return URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' })); })
+        .then(function (b) { here[name] = true; return URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' })); })
         .catch(function () { delete clips[name]; return BASE + 'v/' + name + '.mp4'; });
     }
     return clips[name];
   }
+  // One of these, and on a slow line one that is already here: an answer now beats a new one in ten seconds.
+  function among(names) { var got = names.filter(function (n) { return here[n]; }); if (!got.length) got = names; return got[Math.floor(Math.random() * got.length)]; }
   var turn = 0, freeAt = 0;
   var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
   function firstFrame(v) {
@@ -55,7 +57,7 @@
   document.querySelectorAll('[data-act]').forEach(function (b) { acts[b.dataset.act] = b; });
   function idle() {
     if (pose !== 'sit') return;
-    show(Math.random() < 0.5 ? 'idle_calm' : 'idle_calm_v2').then(function (ended) { if (ended) idle(); });
+    show(among(['idle_calm', 'idle_calm_v2'])).then(function (ended) { if (ended) idle(); });
   }
   function lock(on) { busy = on; ['call', 'treat', 'night'].forEach(function (k) { acts[k].disabled = on; }); }
   // Asked for while she is still busy with the last thing: it waits, its button pulses, and it comes next.
@@ -68,8 +70,8 @@
 
   function love() {
     again = false;
-    var pick = loves.filter(function (n) { return n !== lastLove; });
-    var name = petted > 0 && petted % 9 === 0 ? 'belly' : pick[Math.floor(Math.random() * pick.length)];
+    var pick = loves.filter(function (n) { return here[n] && n !== lastLove; });
+    var name = petted > 0 && petted % 9 === 0 && here.belly ? 'belly' : pick.length ? among(pick) : here[lastLove] ? lastLove : 'love';
     lastLove = name;
     busy = true;
     purr(0.5);
@@ -93,7 +95,7 @@
   function call() {
     if (pose !== 'sit') return;
     if (busy) return soon(call, 'call');
-    var name = Math.random() < 0.5 ? 'meow' : 'greet';
+    var name = among(['meow', 'greet']);
     busy = true;
     play(name, 0.7);
     show(name).then(function (ended) { if (!ended) return refused(); busy = false; next(); });
