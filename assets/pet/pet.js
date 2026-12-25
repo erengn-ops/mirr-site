@@ -58,6 +58,12 @@
     show(Math.random() < 0.5 ? 'idle_calm' : 'idle_calm_v2').then(function (ended) { if (ended) idle(); });
   }
   function lock(on) { busy = on; ['call', 'treat', 'night'].forEach(function (k) { acts[k].disabled = on; }); }
+  // Asked for while she is still busy with the last thing: it waits, its button pulses, and it comes next.
+  var wish = null;
+  function mark(key) { ['call', 'treat', 'night'].forEach(function (k) { acts[k].classList.toggle('soon', k === key); }); }
+  function soon(act, key) { wish = act; mark(key); front.playbackRate = Math.max(front.playbackRate, 1.4); }
+  function next() { var w = wish; wish = null; mark(''); if (w) w(); else if (again) love(); else idle(); }
+  function refused() { busy = false; wish = null; mark(''); purr(0); }
   function chain(names) { return names.reduce(function (p, n) { return p.then(function (ok) { return ok === false ? false : show(n); }); }, Promise.resolve(true)); }
 
   function love() {
@@ -68,9 +74,9 @@
     busy = true;
     purr(0.5);
     show(name).then(function (ended) {
-      if (!ended) { busy = false; return; }
-      if (again) return love();
-      busy = false; purr(0); idle();
+      if (!ended) return refused();
+      if (again && !wish) return love();
+      busy = false; purr(0); next();
     });
   }
   function pet(x, y) {
@@ -85,20 +91,22 @@
     if (petted === 12 && !store.get('asked')) setTimeout(function () { ask.hidden = false; store.set('asked', '1'); }, 900);
   }
   function call() {
-    if (busy || pose !== 'sit') return;
+    if (pose !== 'sit') return;
+    if (busy) return soon(call, 'call');
     var name = Math.random() < 0.5 ? 'meow' : 'greet';
     busy = true;
     play(name, 0.7);
-    show(name).then(function (ended) { busy = false; if (ended) { if (again) love(); else idle(); } });
+    show(name).then(function (ended) { if (!ended) return refused(); busy = false; next(); });
   }
   function treat() {
-    if (busy || pose !== 'sit') return;
+    if (pose !== 'sit') return;
+    if (busy) return soon(treat, 'treat');
     lock(true); pose = 'eat'; stage.classList.add('eating');
     chain(['eat_go', 'eat_loop']).then(function (ok) { stage.classList.remove('eating'); return ok ? show('eat_back') : false; }).then(function (ok) { pose = 'sit'; lock(false); if (ok) { if (again) love(); else idle(); } else idle(); });
   }
   function sleepOn() { if (pose === 'sleep') show('sleep').then(function (ended) { if (ended) sleepOn(); }); }
   function night() {
-    if (busy) return;
+    if (busy) return soon(night, 'night');
     var word = $('nightWord');
     if (pose === 'sleep') {
       lock(true); stage.classList.remove('asleep'); word.textContent = 'Good night';
